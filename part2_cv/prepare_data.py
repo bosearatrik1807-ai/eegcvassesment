@@ -37,8 +37,9 @@ def parse_voc(xml_path):
 
 def to_yolo(box, W, H):
     _, x1, y1, x2, y2 = box
+    cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
     w, h = x2 - x1, y2 - y1
-    return x1 / W, y1 / H, w / W, h / H
+    return cx / W, cy / H, w / W, h / H
 
 
 def main():
