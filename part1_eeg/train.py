@@ -19,7 +19,8 @@ CHANNEL_GROUPS = {
     "all": None,
     "motor": ["FC3", "FC1", "FCz", "FC2", "FC4", "C5", "C3", "C1", "Cz", "C2", "C4", "C6",
               "CP3", "CP1", "CPz", "CP2", "CP4"],
-    "frontal": [],  # TODO: fill in
+    "frontal": ["Fp1", "Fpz", "Fp2", "AF7", "AF3", "AFz", "AF4", "AF8",
+                "F7", "F5", "F3", "F1", "Fz", "F2", "F4", "F6", "F8"],
 }
 T_START, T_END = 0.0, 4.0  # imagery window used for decoding (s from cue)
 
@@ -94,7 +95,10 @@ def main():
     result = {
         "model": "eegnet", "channels": args.channels, "seed": args.seed, "epochs": args.epochs,
         "best_epoch": best_epoch, "n_train": int(len(ytr)), "n_val": int(len(yva)), "n_test": int(len(yte)),
+        "train_subjects": sorted(int(s) for s in np.unique(groups[tr_idx])),
+        "val_subjects": sorted(int(s) for s in np.unique(groups[va_idx])),
         "test_subjects": sorted(int(s) for s in np.unique(groups[te_idx])),
+        "val_acc": round(float(best_acc), 4),
         "test_acc": round(float(accuracy(model, Xte, yte)), 4),
         "minutes": round((time.time() - t0) / 60, 1),
     }
