@@ -1,0 +1,41 @@
+S001: 45 trials (21 fists, 24 feet)
+S002: 45 trials (24 fists, 21 feet)
+S003: 45 trials (21 fists, 24 feet)
+S004: 45 trials (22 fists, 23 feet)
+S005: 45 trials (23 fists, 22 feet)
+S006: 45 trials (22 fists, 23 feet)
+S007: 45 trials (22 fists, 23 feet)
+S008: 45 trials (23 fists, 22 feet)
+S009: 45 trials (23 fists, 22 feet)
+S010: 45 trials (23 fists, 22 feet)
+epoch  0  loss 0.710  val 0.711
+epoch  1  loss 0.592  val 0.678
+epoch  2  loss 0.724  val 0.722
+epoch  3  loss 0.574  val 0.722
+epoch  4  loss 0.545  val 0.733
+epoch  5  loss 0.728  val 0.722
+epoch  6  loss 0.674  val 0.700
+epoch  7  loss 0.590  val 0.689
+epoch  8  loss 0.455  val 0.700
+epoch  9  loss 0.572  val 0.744
+epoch 10  loss 0.608  val 0.767
+epoch 11  loss 0.515  val 0.744
+epoch 12  loss 0.536  val 0.733
+epoch 13  loss 0.380  val 0.722
+epoch 14  loss 0.630  val 0.733
+epoch 15  loss 0.499  val 0.767
+epoch 16  loss 0.406  val 0.744
+epoch 17  loss 0.381  val 0.744
+epoch 18  loss 0.569  val 0.744
+epoch 19  loss 0.425  val 0.722
+epoch 20  loss 0.602  val 0.733
+epoch 21  loss 0.299  val 0.756
+epoch 22  loss 0.397  val 0.756
+epoch 23  loss 0.374  val 0.756
+epoch 24  loss 0.399  val 0.744
+epoch 25  loss 0.640  val 0.733
+epoch 26  loss 0.204  val 0.744
+epoch 27  loss 0.277  val 0.733
+epoch 28  loss 0.295  val 0.756
+epoch 29  loss 0.241  val 0.744
+{"model": "eegnet", "channels": "motor", "seed": 0, "epochs": 30, "best_epoch": 10, "n_train": 270, "n_val": 90, "n_test": 90, "train_subjects": [1, 2, 5, 6, 7, 10], "val_subjects": [4, 8], "test_subjects": [3, 9], "val_acc": 0.7667, "test_acc": 0.5778, "minutes": 0.2}

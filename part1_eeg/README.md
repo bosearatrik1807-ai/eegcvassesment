@@ -1,18 +1,21 @@
-# Part 1 starter: EEG imagined both fists vs both feet
+# Part 1: EEG Imagined Both Fists vs Both Feet
 
-```
+Setup:
+```bash
 pip install -r requirements.txt
-python train.py                 # downloads subjects 1-10 on first run, trains EEGNet, appends to results.jsonl
-python erd.py --band mu         # writes erd_mu.png and prints mean ERD per channel and class
-python train.py --channels motor
-python train.py --channels frontal   # fill in CHANNEL_GROUPS["frontal"] first
 ```
 
-| File | What it does |
-| --- | --- |
-| `data.py` | Downloads EEGBCI runs, filters 1-40 Hz, epochs -2 to 4 s around the cue, returns trials in µV, labels (0 fists, 1 feet) and subject ids |
-| `erd.py` | Mu or beta ERD% time courses at C3, Cz, C4, averaged over subjects |
-| `model.py` | EEGNet-8,2 |
-| `train.py` | Splits the data, trains EEGNet, reports accuracy on held-out data |
+Commands to reproduce every number and figure in `ANSWERS.md` (all seed `0`):
+```bash
+python erd.py --band mu > erd_mu.log                  # writes erd_mu.png and erd_mu.log
+python eog_decoder.py > eog_decoder.log               # writes eog_decoder_results.json and eog_erp.png
+python train.py --channels all > train_all_fixed.log  # appends to results.jsonl
+python train.py --channels frontal > train_frontal_fixed.log
+python train.py --channels motor > train_motor_fixed.log
+python task1_4_stats.py                               # writes task1_4_stats.json
+```
 
-The code runs without errors. That does not mean it is correct.
+Notes:
+- `audit_bugs.py` requires PhysioNet runs `[5, 9, 13]` and `[6, 10, 14]` and generates `audit_bugs.json` and `erd_mu_baseline_compare.png`.
+- `baseline_train.log`, `erd_mu_buggy.log`, `erd_mu_buggy.png`, and line 1 of `results.jsonl` preserve the starter (unfixed) outputs for Task 1.1 comparison.
+- `eog_loso_check.json` records the leave-one-subject-out check of the classical VEOG decoder across all 10 subjects.
