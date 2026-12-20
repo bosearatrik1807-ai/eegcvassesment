@@ -1,0 +1,56 @@
+{
+  "seed": 0,
+  "ratios": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "n_duplicate_groups": 28,
+  "n_images_in_duplicate_groups": 58,
+  "n_duplicate_pairs": 31,
+  "cross_split_duplicate_groups": 0,
+  "splits": {
+    "train": {
+      "n_images": 511,
+      "n_boxes_total": 2449,
+      "box_counts": {
+        "with_mask": 1947,
+        "without_mask": 429,
+        "mask_weared_incorrect": 73
+      },
+      "image_counts_with_class": {
+        "with_mask": 465,
+        "without_mask": 179,
+        "mask_weared_incorrect": 60
+      }
+    },
+    "val": {
+      "n_images": 171,
+      "n_boxes_total": 727,
+      "box_counts": {
+        "with_mask": 558,
+        "without_mask": 144,
+        "mask_weared_incorrect": 25
+      },
+      "image_counts_with_class": {
+        "with_mask": 145,
+        "without_mask": 51,
+        "mask_weared_incorrect": 18
+      }
+    },
+    "test": {
+      "n_images": 171,
+      "n_boxes_total": 896,
+      "box_counts": {
+        "with_mask": 727,
+        "without_mask": 144,
+        "mask_weared_incorrect": 25
+      },
+      "image_counts_with_class": {
+        "with_mask": 158,
+        "without_mask": 56,
+        "mask_weared_incorrect": 19
+      }
+    }
+  }
+}
