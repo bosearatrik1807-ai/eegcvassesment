@@ -15,12 +15,15 @@ def main():
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--cache", action="store_true")
     ap.add_argument("--device", default=None, help="e.g. 0 for GPU, cpu for CPU")
     ap.add_argument("--name", default="mask")
     args = ap.parse_args()
 
     model = YOLO(args.model)
     model.train(data=args.data, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
+                workers=args.workers, cache=args.cache,
                 seed=0, deterministic=True, device=args.device, name=args.name, exist_ok=True)
 
 
