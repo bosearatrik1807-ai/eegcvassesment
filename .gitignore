@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+part1_eeg/eeg/
+part2_cv/cv/
 .ipynb_checkpoints/
 
 # Datasets & raw archives
@@ -14,9 +16,11 @@ venv/
 *.tar.gz
 *.xml
 data/
+data_yolo/
 mne_data/
 datasets/
 physionet.org/
+*.task
 
 # Large model weights (> 50 MB rule; keep small checkpoints only if verified < 50 MB)
 *.pt
