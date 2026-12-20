@@ -1,7 +1,9 @@
 """Run MediaPipe Face Landmarker on ground-truth face crops.
 
-For each selected face: crop with a margin, upscale so the short side is at least --min-side,
-run the landmarker, and log what it returns.
+For each selected face: extract a centered square crop with a margin (zero/border
+padded when extending beyond image bounds so faces stay centered), upscale cleanly
+up to --max-scale so the short side reaches at least --min-side, run the landmarker,
+and log what it returns.
 
 Usage: python landmarks.py --data data_yolo/data.yaml --splits val test --n-per-class 40
 Writes landmarks.csv and landmark_examples/*.png
@@ -41,14 +43,21 @@ def load_faces(cfg, splits):
     return faces
 
 
-def crop(img, yolo, margin, min_side):
+def crop(img, yolo, margin, min_side, max_scale=8.0):
     H, W = img.shape[:2]
     cx, cy, w, h = yolo[0] * W, yolo[1] * H, yolo[2] * W, yolo[3] * H
     side = max(w, h) * (1 + 2 * margin)
-    x1, y1 = int(max(0, cx - side / 2)), int(max(0, cy - side / 2))
-    x2, y2 = int(min(W, cx + side / 2)), int(min(H, cy + side / 2))
-    c = img[y1:y2, x1:x2]
-    s = max(1.0, min_side / min(c.shape[:2]))
+    x1 = int(np.floor(cx - side / 2))
+    y1 = int(np.floor(cy - side / 2))
+    x2 = int(np.ceil(cx + side / 2))
+    y2 = int(np.ceil(cy + side / 2))
+    # Pad when crop crosses image borders so the face remains centered and square
+    pad_l, pad_t = max(0, -x1), max(0, -y1)
+    pad_r, pad_b = max(0, x2 - W), max(0, y2 - H)
+    c = img[max(0, y1):min(H, y2), max(0, x1):min(W, x2)]
+    if pad_l or pad_t or pad_r or pad_b:
+        c = cv2.copyMakeBorder(c, pad_t, pad_b, pad_l, pad_r, cv2.BORDER_REPLICATE)
+    s = max(1.0, min(max_scale, min_side / max(1, min(c.shape[:2]))))
     return cv2.resize(c, None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC), float(np.sqrt(w * h))
 
 
@@ -57,8 +66,9 @@ def main():
     ap.add_argument("--data", default="data_yolo/data.yaml")
     ap.add_argument("--splits", nargs="+", default=["val", "test"])
     ap.add_argument("--n-per-class", type=int, default=40, help="faces sampled for classes 0 and 1")
-    ap.add_argument("--margin", type=float, default=0.25)
+    ap.add_argument("--margin", type=float, default=0.45)
     ap.add_argument("--min-side", type=int, default=256)
+    ap.add_argument("--max-scale", type=float, default=8.0)
     ap.add_argument("--model", default=MODEL_PATH)
     args = ap.parse_args()
 
@@ -80,7 +90,7 @@ def main():
     rows, drawn = [], {c: 0 for c in names}
     for f in chosen:
         img = cv2.imread(f["path"])
-        c_img, size_px = crop(img, f["yolo"], args.margin, args.min_side)
+        c_img, size_px = crop(img, f["yolo"], args.margin, args.min_side, args.max_scale)
         res = landmarker.detect(mp.Image(image_format=mp.ImageFormat.SRGB,
                                          data=np.ascontiguousarray(c_img[:, :, ::-1])))
         row = {"image": f["image"], "gt_id": f["gt_id"], "cls": names[f["cls"]], "size_px": round(size_px, 1),

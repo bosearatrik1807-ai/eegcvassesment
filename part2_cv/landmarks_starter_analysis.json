@@ -1,0 +1,176 @@
+{
+  "source_csv": "landmarks_starter.csv",
+  "classes": {
+    "with_mask": {
+      "n_faces": 40,
+      "n_found": 14,
+      "found_rate": 0.35,
+      "n_lt_32px": 30,
+      "found_rate_lt_32px": 0.2,
+      "n_ge_32px": 10,
+      "found_rate_ge_32px": 0.8,
+      "median_size_px_all": 19.9,
+      "median_size_px_found": 34.0,
+      "median_size_px_missed": 15.45
+    },
+    "without_mask": {
+      "n_faces": 40,
+      "n_found": 22,
+      "found_rate": 0.55,
+      "n_lt_32px": 22,
+      "found_rate_lt_32px": 0.4091,
+      "n_ge_32px": 18,
+      "found_rate_ge_32px": 0.7222,
+      "median_size_px_all": 29.45,
+      "median_size_px_found": 37.35,
+      "median_size_px_missed": 15.7
+    },
+    "mask_weared_incorrect": {
+      "n_faces": 50,
+      "n_found": 29,
+      "found_rate": 0.58,
+      "n_lt_32px": 27,
+      "found_rate_lt_32px": 0.3704,
+      "n_ge_32px": 23,
+      "found_rate_ge_32px": 0.8261,
+      "median_size_px_all": 26.55,
+      "median_size_px_found": 48.3,
+      "median_size_px_missed": 16.1
+    }
+  },
+  "features_test": {
+    "nose_y": {
+      "n_unique": 62,
+      "medians": {
+        "with_mask": 0.4703,
+        "without_mask": 0.5078,
+        "mask_weared_incorrect": 0.4714
+      },
+      "means": {
+        "with_mask": 0.4752,
+        "without_mask": 0.5058,
+        "mask_weared_incorrect": 0.4732
+      },
+      "stds": {
+        "with_mask": 0.0383,
+        "without_mask": 0.0391,
+        "mask_weared_incorrect": 0.0398
+      },
+      "kruskal_H": 8.6715,
+      "kruskal_p": 0.0131,
+      "auroc_with_vs_incorrect": 0.5197,
+      "auroc_with_vs_without": 0.2841,
+      "auroc_without_vs_incorrect": 0.7281
+    },
+    "upper_lip_y": {
+      "n_unique": 65,
+      "medians": {
+        "with_mask": 0.5846,
+        "without_mask": 0.6271,
+        "mask_weared_incorrect": 0.575
+      },
+      "means": {
+        "with_mask": 0.5776,
+        "without_mask": 0.6204,
+        "mask_weared_incorrect": 0.5753
+      },
+      "stds": {
+        "with_mask": 0.0372,
+        "without_mask": 0.0408,
+        "mask_weared_incorrect": 0.0402
+      },
+      "kruskal_H": 15.2152,
+      "kruskal_p": 0.0005,
+      "auroc_with_vs_incorrect": 0.5197,
+      "auroc_with_vs_without": 0.2143,
+      "auroc_without_vs_incorrect": 0.8025
+    },
+    "lower_lip_y": {
+      "n_unique": 64,
+      "medians": {
+        "with_mask": 0.5841,
+        "without_mask": 0.6311,
+        "mask_weared_incorrect": 0.5782
+      },
+      "means": {
+        "with_mask": 0.5798,
+        "without_mask": 0.6286,
+        "mask_weared_incorrect": 0.5812
+      },
+      "stds": {
+        "with_mask": 0.0349,
+        "without_mask": 0.0437,
+        "mask_weared_incorrect": 0.0418
+      },
+      "kruskal_H": 15.7237,
+      "kruskal_p": 0.0004,
+      "auroc_with_vs_incorrect": 0.4975,
+      "auroc_with_vs_without": 0.1916,
+      "auroc_without_vs_incorrect": 0.7994
+    },
+    "nose_to_upper_lip": {
+      "n_unique": 62,
+      "medians": {
+        "with_mask": 0.1015,
+        "without_mask": 0.1171,
+        "mask_weared_incorrect": 0.1055
+      },
+      "means": {
+        "with_mask": 0.1024,
+        "without_mask": 0.1146,
+        "mask_weared_incorrect": 0.1021
+      },
+      "stds": {
+        "with_mask": 0.0133,
+        "without_mask": 0.0204,
+        "mask_weared_incorrect": 0.013
+      },
+      "kruskal_H": 8.8452,
+      "kruskal_p": 0.012,
+      "auroc_with_vs_incorrect": 0.5086,
+      "auroc_with_vs_without": 0.2695,
+      "auroc_without_vs_incorrect": 0.7249
+    },
+    "lip_gap": {
+      "n_unique": 56,
+      "medians": {
+        "with_mask": 0.001,
+        "without_mask": 0.0038,
+        "mask_weared_incorrect": 0.0012
+      },
+      "means": {
+        "with_mask": 0.0022,
+        "without_mask": 0.0082,
+        "mask_weared_incorrect": 0.0059
+      },
+      "stds": {
+        "with_mask": 0.0068,
+        "without_mask": 0.0115,
+        "mask_weared_incorrect": 0.0097
+      },
+      "kruskal_H": 5.3798,
+      "kruskal_p": 0.0679,
+      "auroc_with_vs_incorrect": 0.4064,
+      "auroc_with_vs_without": 0.263,
+      "auroc_without_vs_incorrect": 0.6176
+    },
+    "nose_visibility": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    },
+    "nose_presence": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    },
+    "upper_lip_visibility": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    },
+    "upper_lip_presence": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    },
+    "lower_lip_visibility": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    },
+    "lower_lip_presence": {
+      "status": "missing_or_empty_in_mediapipe_output"
+    }
+  }
+}
