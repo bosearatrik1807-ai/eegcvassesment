@@ -18,7 +18,7 @@ from data import SFREQ, SUBJECTS, load_subject
 
 BANDS = {"mu": (8.0, 13.0), "beta": (13.0, 30.0)}
 CHANNELS = ["C3", "Cz", "C4"]
-BASELINE = (0.0, 0.5)  # reference window in the rest period before the cue (s)
+BASELINE = (-1.5, -0.5)  # reference window in the rest period before the cue (s)
 SMOOTH_S = 0.25
 
 
