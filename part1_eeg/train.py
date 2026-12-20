@@ -53,11 +53,6 @@ def main():
             raise SystemExit(f"CHANNEL_GROUPS['{args.channels}'] is empty: fill it in first")
         X = X[:, [ch_names.index(c) for c in group], :]
 
-    # Standardise each channel
-    mu = X.mean(axis=(0, 2), keepdims=True)
-    sd = X.std(axis=(0, 2), keepdims=True)
-    X = ((X - mu) / sd).astype(np.float32)
-
     # Subject-independent split: test people are never seen in training
     idx = np.arange(len(y))
     tr_idx, te_idx = train_test_split(idx, test_size=0.2, random_state=args.seed, stratify=y)
@@ -65,6 +60,13 @@ def main():
     Xtr, ytr = X[tr_idx], y[tr_idx]
     Xva, yva = X[va_idx], y[va_idx]
     Xte, yte = X[te_idx], y[te_idx]
+
+    # Standardise each channel using training split statistics only
+    mu = Xtr.mean(axis=(0, 2), keepdims=True)
+    sd = Xtr.std(axis=(0, 2), keepdims=True) + 1e-8
+    Xtr = ((Xtr - mu) / sd).astype(np.float32)
+    Xva = ((Xva - mu) / sd).astype(np.float32)
+    Xte = ((Xte - mu) / sd).astype(np.float32)
 
     model = EEGNet(n_ch=X.shape[1], n_times=X.shape[2])
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
