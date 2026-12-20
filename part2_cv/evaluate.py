@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--target-precision", type=float, default=0.90)
+    ap.add_argument("--thresholds", default=None,
+                    help="Optional JSON (e.g. eval_val/operating_point.json) with fixed per-class thresholds")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(args.data))
@@ -112,17 +114,25 @@ def main():
             w.writerow({**{k: g[k] for k in ("image", "gt_id", "cls", "size_px")},
                         **dict(zip(("x1", "y1", "x2", "y2"), g["box"]))})
 
-    # 3. Operating point per class
+    # 3. Operating point per class (load fixed thresholds from val when provided)
+    fixed_thrs = None
+    if args.thresholds is not None:
+        loaded = json.load(open(args.thresholds))
+        fixed_thrs = {name: loaded[name]["threshold"] for name in names.values() if name in loaded}
+
     op = {}
     for c, name in names.items():
         dc = sorted([d for d in dets if d["cls"] == c], key=lambda d: -d["conf"])
         gc = [g for g in gts_all if g["cls"] == c]
-        thr = None
-        for k in range(len(dc), 0, -1):  # lowest threshold that still meets the target
-            tp = sum(d["tp"] for d in dc[:k])
-            if tp / k >= args.target_precision:
-                thr = dc[k - 1]["conf"]
-                break
+        if fixed_thrs is not None:
+            thr = fixed_thrs.get(name)
+        else:
+            thr = None
+            for k in range(len(dc), 0, -1):  # lowest threshold that still meets the target
+                tp = sum(d["tp"] for d in dc[:k])
+                if tp / k >= args.target_precision:
+                    thr = dc[k - 1]["conf"]
+                    break
         if thr is None:
             op[name] = {"threshold": None, "n_gt": len(gc)}
             continue
@@ -132,8 +142,16 @@ def main():
         # False negatives: every ground-truth face of this class not matched by a TP
         # (includes both faces labelled as another class and faces never detected at all).
         fn = len(gc) - tp
-        op[name] = {"threshold": round(thr, 4), "TP": tp, "FP": fp, "FN": fn, "n_gt": len(gc),
-                    "precision": round(tp / (tp + fp), 4), "recall": round(tp / (tp + fn), 4) if tp + fn else None}
+        op[name] = {
+            "threshold": round(thr, 4),
+            "threshold_source": args.thresholds if fixed_thrs is not None else args.split,
+            "TP": tp,
+            "FP": fp,
+            "FN": fn,
+            "n_gt": len(gc),
+            "precision": round(tp / (tp + fp), 4) if (tp + fp) else None,
+            "recall": round(tp / (tp + fn), 4) if (tp + fn) else None,
+        }
     json.dump(op, open(os.path.join(out, "operating_point.json"), "w"), indent=1)
     print(json.dumps(op, indent=1))
 
