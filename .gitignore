@@ -1,0 +1,28 @@
+# Python / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datasets & raw archives
+*.edf
+*.fif
+*.zip
+*.tar
+*.tar.gz
+*.xml
+data/
+mne_data/
+datasets/
+physionet.org/
+
+# Large model weights (> 50 MB rule; keep small checkpoints only if verified < 50 MB)
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.bin
+weights/
+runs/

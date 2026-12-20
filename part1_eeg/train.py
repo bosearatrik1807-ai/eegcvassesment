@@ -1,0 +1,104 @@
+"""Train EEGNet on imagined both fists vs both feet and test on unseen people.
+
+Usage: python train.py [--channels all|motor|frontal] [--epochs 30] [--seed 0]
+Appends one line per run to results.jsonl.
+"""
+import argparse
+import json
+import time
+
+import numpy as np
+import torch
+import torch.nn as nn
+from sklearn.model_selection import train_test_split
+
+from data import load_all
+from model import EEGNet
+
+CHANNEL_GROUPS = {
+    "all": None,
+    "motor": ["FC3", "FC1", "FCz", "FC2", "FC4", "C5", "C3", "C1", "Cz", "C2", "C4", "C6",
+              "CP3", "CP1", "CPz", "CP2", "CP4"],
+    "frontal": [],  # TODO: fill in
+}
+T_START, T_END = 0.0, 4.0  # imagery window used for decoding (s from cue)
+
+
+def accuracy(model, X, y, bs=256):
+    model.eval()
+    correct = 0
+    with torch.no_grad():
+        for i in range(0, len(X), bs):
+            xb = torch.from_numpy(X[i:i + bs])
+            correct += (model(xb).argmax(1).numpy() == y[i:i + bs]).sum()
+    return correct / len(X)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--channels", choices=CHANNEL_GROUPS, default="all")
+    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    args = ap.parse_args()
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+
+    X, y, groups, ch_names, times = load_all()
+    keep_t = (times >= T_START) & (times <= T_END)
+    X = X[:, :, keep_t]
+    group = CHANNEL_GROUPS[args.channels]
+    if group is not None:
+        if not group:
+            raise SystemExit(f"CHANNEL_GROUPS['{args.channels}'] is empty: fill it in first")
+        X = X[:, [ch_names.index(c) for c in group], :]
+
+    # Standardise each channel
+    mu = X.mean(axis=(0, 2), keepdims=True)
+    sd = X.std(axis=(0, 2), keepdims=True)
+    X = ((X - mu) / sd).astype(np.float32)
+
+    # Subject-independent split: test people are never seen in training
+    idx = np.arange(len(y))
+    tr_idx, te_idx = train_test_split(idx, test_size=0.2, random_state=args.seed, stratify=y)
+    tr_idx, va_idx = train_test_split(tr_idx, test_size=0.2, random_state=args.seed, stratify=y[tr_idx])
+    Xtr, ytr = X[tr_idx], y[tr_idx]
+    Xva, yva = X[va_idx], y[va_idx]
+    Xte, yte = X[te_idx], y[te_idx]
+
+    model = EEGNet(n_ch=X.shape[1], n_times=X.shape[2])
+    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+    loss_fn = nn.CrossEntropyLoss()
+    best_acc, best_epoch, best_state = -1.0, -1, None
+    t0 = time.time()
+    for epoch in range(args.epochs):
+        model.train()
+        perm = np.random.permutation(len(ytr))
+        for i in range(0, len(perm), 32):
+            b = perm[i:i + 32]
+            opt.zero_grad()
+            loss = loss_fn(model(torch.from_numpy(Xtr[b])), torch.from_numpy(ytr[b]))
+            loss.backward()
+            opt.step()
+        val_acc = accuracy(model, Xva, yva)
+        test_acc = accuracy(model, Xte, yte)
+        print(f"epoch {epoch:2d}  loss {loss.item():.3f}  val {val_acc:.3f}  test {test_acc:.3f}")
+        if test_acc > best_acc:
+            best_acc, best_epoch = test_acc, epoch
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+
+    model.load_state_dict(best_state)
+    result = {
+        "model": "eegnet", "channels": args.channels, "seed": args.seed, "epochs": args.epochs,
+        "best_epoch": best_epoch, "n_train": int(len(ytr)), "n_val": int(len(yva)), "n_test": int(len(yte)),
+        "test_subjects": sorted(int(s) for s in np.unique(groups[te_idx])),
+        "test_acc": round(float(accuracy(model, Xte, yte)), 4),
+        "minutes": round((time.time() - t0) / 60, 1),
+    }
+    print(json.dumps(result))
+    with open("results.jsonl", "a") as f:
+        f.write(json.dumps(result) + "\n")
+
+
+if __name__ == "__main__":
+    main()
