@@ -1,0 +1,23 @@
+{
+  "n_trials": 45,
+  "observed_acc_pct": 58.0,
+  "closest_k": 26,
+  "k_over_n": 0.5778,
+  "p_value_one_sided_greater": 0.1856,
+  "p_value_two_sided": 0.3713,
+  "significant_at_0.05_one_sided": false,
+  "significant_at_0.05_two_sided": false,
+  "min_k_for_p_lt_0.05_one_sided": 29,
+  "min_acc_for_p_lt_0.05_one_sided": 0.6444,
+  "min_k_for_p_lt_0.05_two_sided": 30,
+  "min_acc_for_p_lt_0.05_two_sided": 0.6667,
+  "chance_95pct_interval_counts": [
+    16,
+    29
+  ],
+  "chance_95pct_interval_acc": [
+    0.3556,
+    0.6444
+  ],
+  "binomial_sd_acc": 0.0745
+}

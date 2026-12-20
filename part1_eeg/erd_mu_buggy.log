@@ -1,0 +1,11 @@
+{
+ "band": "mu",
+ "mean_ERD_0.5_3.5s": {
+  "C3_both fists": -13.29,
+  "C3_both feet": -10.69,
+  "Cz_both fists": -16.72,
+  "Cz_both feet": -20.82,
+  "C4_both fists": -20.47,
+  "C4_both feet": -10.95
+ }
+}
