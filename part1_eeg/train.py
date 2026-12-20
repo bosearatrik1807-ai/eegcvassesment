@@ -85,10 +85,9 @@ def main():
             loss.backward()
             opt.step()
         val_acc = accuracy(model, Xva, yva)
-        test_acc = accuracy(model, Xte, yte)
-        print(f"epoch {epoch:2d}  loss {loss.item():.3f}  val {val_acc:.3f}  test {test_acc:.3f}")
-        if test_acc > best_acc:
-            best_acc, best_epoch = test_acc, epoch
+        print(f"epoch {epoch:2d}  loss {loss.item():.3f}  val {val_acc:.3f}")
+        if val_acc > best_acc:
+            best_acc, best_epoch = val_acc, epoch
             best_state = {k: v.clone() for k, v in model.state_dict().items()}
 
     model.load_state_dict(best_state)
