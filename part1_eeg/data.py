@@ -11,7 +11,8 @@ SUBJECTS = list(range(1, 11))
 
 # Motor imagery runs: imagine opening and closing both fists (T1)
 # or both feet (T2). Target shown at the top (fists) or bottom (feet).
-RUNS = [5, 9, 13]
+# (Runs 5, 9, 13 are executed/real movement; 6, 10, 14 are imagined.)
+RUNS = [6, 10, 14]
 
 TMIN, TMAX = -2.0, 4.0  # seconds around the cue
 L_FREQ, H_FREQ = 1.0, 40.0
