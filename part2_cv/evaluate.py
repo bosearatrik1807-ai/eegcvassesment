@@ -129,15 +129,9 @@ def main():
         kept = [d for d in dc if d["conf"] >= thr]
         tp = sum(d["tp"] for d in kept)
         fp = len(kept) - tp
-        # false negatives: faces the model found but labelled with another class
-        found = {(d["image"], tuple(np.round(d["box"], 1))) for d in dets if d["conf"] >= thr}
-        fn = 0
-        for g in gc:
-            hit_ids = {(d["image"], d["gt_id"]) for d in kept if d["tp"]}
-            if (g["image"], g["gt_id"]) in hit_ids:
-                continue
-            if any(iou(np.array(b), g["box"]) >= IOU_THR for (img, b) in found if img == g["image"]):
-                fn += 1
+        # False negatives: every ground-truth face of this class not matched by a TP
+        # (includes both faces labelled as another class and faces never detected at all).
+        fn = len(gc) - tp
         op[name] = {"threshold": round(thr, 4), "TP": tp, "FP": fp, "FN": fn, "n_gt": len(gc),
                     "precision": round(tp / (tp + fp), 4), "recall": round(tp / (tp + fn), 4) if tp + fn else None}
     json.dump(op, open(os.path.join(out, "operating_point.json"), "w"), indent=1)
