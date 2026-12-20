@@ -10,7 +10,7 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GroupShuffleSplit
 
 from data import load_all
 from model import EEGNet
@@ -54,9 +54,11 @@ def main():
         X = X[:, [ch_names.index(c) for c in group], :]
 
     # Subject-independent split: test people are never seen in training
-    idx = np.arange(len(y))
-    tr_idx, te_idx = train_test_split(idx, test_size=0.2, random_state=args.seed, stratify=y)
-    tr_idx, va_idx = train_test_split(tr_idx, test_size=0.2, random_state=args.seed, stratify=y[tr_idx])
+    gss_te = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=args.seed)
+    trva_idx, te_idx = next(gss_te.split(X, y, groups))
+    gss_va = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=args.seed)
+    tr_rel, va_rel = next(gss_va.split(X[trva_idx], y[trva_idx], groups[trva_idx]))
+    tr_idx, va_idx = trva_idx[tr_rel], trva_idx[va_rel]
     Xtr, ytr = X[tr_idx], y[tr_idx]
     Xva, yva = X[va_idx], y[va_idx]
     Xte, yte = X[te_idx], y[te_idx]
