@@ -1,0 +1,208 @@
+{
+  "val_operating_point": {
+    "with_mask": {
+      "threshold": 0.4341,
+      "threshold_source": "val",
+      "TP": 495,
+      "FP": 55,
+      "FN": 63,
+      "n_gt": 558,
+      "precision": 0.9,
+      "recall": 0.8871
+    },
+    "without_mask": {
+      "threshold": 0.3327,
+      "threshold_source": "val",
+      "TP": 118,
+      "FP": 13,
+      "FN": 26,
+      "n_gt": 144,
+      "precision": 0.9008,
+      "recall": 0.8194
+    },
+    "mask_weared_incorrect": {
+      "threshold": 0.4695,
+      "threshold_source": "val",
+      "TP": 11,
+      "FP": 1,
+      "FN": 14,
+      "n_gt": 25,
+      "precision": 0.9167,
+      "recall": 0.44
+    }
+  },
+  "test_ap": {
+    "with_mask": {
+      "AP50": 0.9257,
+      "AP50_95": 0.6208
+    },
+    "without_mask": {
+      "AP50": 0.7682,
+      "AP50_95": 0.4508
+    },
+    "mask_weared_incorrect": {
+      "AP50": 0.7886,
+      "AP50_95": 0.5845
+    },
+    "mAP50": 0.8275,
+    "mAP50_95": 0.552
+  },
+  "test_operating_point_with_ci": {
+    "with_mask": {
+      "threshold": 0.4341,
+      "TP": 634,
+      "FP": 57,
+      "FN": 93,
+      "n_gt": 727,
+      "precision": 0.9175,
+      "precision_ci95_clopper_pearson": [
+        0.8944,
+        0.9369
+      ],
+      "precision_ci95_wilson": [
+        0.8946,
+        0.9358
+      ],
+      "recall": 0.8721,
+      "recall_ci95_clopper_pearson": [
+        0.8456,
+        0.8955
+      ],
+      "recall_ci95_wilson": [
+        0.8458,
+        0.8944
+      ]
+    },
+    "without_mask": {
+      "threshold": 0.3327,
+      "TP": 95,
+      "FP": 28,
+      "FN": 49,
+      "n_gt": 144,
+      "precision": 0.7724,
+      "precision_ci95_clopper_pearson": [
+        0.6881,
+        0.8431
+      ],
+      "precision_ci95_wilson": [
+        0.6907,
+        0.8375
+      ],
+      "recall": 0.6597,
+      "recall_ci95_clopper_pearson": [
+        0.5762,
+        0.7365
+      ],
+      "recall_ci95_wilson": [
+        0.5791,
+        0.7321
+      ]
+    },
+    "mask_weared_incorrect": {
+      "threshold": 0.4695,
+      "TP": 16,
+      "FP": 0,
+      "FN": 9,
+      "n_gt": 25,
+      "precision": 1.0,
+      "precision_ci95_clopper_pearson": [
+        0.7941,
+        1.0
+      ],
+      "precision_ci95_wilson": [
+        0.8064,
+        1.0
+      ],
+      "recall": 0.64,
+      "recall_ci95_clopper_pearson": [
+        0.4252,
+        0.8203
+      ],
+      "recall_ci95_wilson": [
+        0.4452,
+        0.7975
+      ]
+    }
+  },
+  "buggy_test_operating_point": {
+    "with_mask": {
+      "threshold": 0.3662,
+      "TP": 654,
+      "FP": 72,
+      "FN": 3,
+      "n_gt": 727,
+      "precision": 0.9008,
+      "recall": 0.9954
+    },
+    "without_mask": {
+      "threshold": 0.5621,
+      "TP": 80,
+      "FP": 8,
+      "FN": 0,
+      "n_gt": 144,
+      "precision": 0.9091,
+      "recall": 1.0
+    },
+    "mask_weared_incorrect": {
+      "threshold": 0.3751,
+      "TP": 17,
+      "FP": 1,
+      "FN": 8,
+      "n_gt": 25,
+      "precision": 0.9444,
+      "recall": 0.68
+    }
+  },
+  "mwi_error_breakdown": {
+    "fn_misclassified_at_other_class_thr": 8,
+    "fn_misclassified_by_pred_class": {
+      "without_mask": 2,
+      "with_mask": 6
+    },
+    "fn_never_detected_above_thr": 1,
+    "fp_wrong_gt_class": {},
+    "fp_background_or_duplicate": 0
+  },
+  "sample_size_for_90pct_precision_ci": {
+    "zero_error_100pct": {
+      "n_pred": 35,
+      "tp": 35,
+      "fp": 0,
+      "lower_95": 0.9,
+      "upper_95": 1.0,
+      "approx_n_gt_at_obs_recall": 55
+    },
+    "assumed_97pct": {
+      "n_pred": 70,
+      "tp": 68,
+      "fp": 2,
+      "lower_95": 0.9006,
+      "upper_95": 0.9965,
+      "approx_n_gt_at_obs_recall": 110
+    },
+    "assumed_95pct": {
+      "n_pred": 127,
+      "tp": 121,
+      "fp": 6,
+      "lower_95": 0.9,
+      "upper_95": 0.9825,
+      "approx_n_gt_at_obs_recall": 199
+    },
+    "assumed_93pct": {
+      "n_pred": 363,
+      "tp": 338,
+      "fp": 25,
+      "lower_95": 0.9,
+      "upper_95": 0.9549,
+      "approx_n_gt_at_obs_recall": 568
+    },
+    "observed_precision": {
+      "n_pred": 35,
+      "tp": 35,
+      "fp": 0,
+      "lower_95": 0.9,
+      "upper_95": 1.0,
+      "approx_n_gt_at_obs_recall": 55
+    }
+  }
+}

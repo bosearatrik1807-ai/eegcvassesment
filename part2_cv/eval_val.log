@@ -1,0 +1,55 @@
+Ultralytics 8.4.250 🚀 Python-3.13.13 torch-2.16.0 CPU (Apple M2)
+YOLO11n summary (fused): 101 layers, 2,597,537 parameters, 0 gradients, 6.4 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 583.0±178.4 MB/s, size: 388.9 KB)
+[K[34m[1mval: [0mScanning /Users/debojit219/eeg-cv-assignment/part2_cv/data_yolo/labels/val.cache... 171 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 171/171 55.2Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 9% ━─────────── 1/11 2.4s/it 0.7s<23.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 18% ━━────────── 2/11 1.6s/it 1.7s<14.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 27% ━━━───────── 3/11 1.4s/it 2.6s<10.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 36% ━━━━──────── 4/11 1.2s/it 3.6s<8.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 45% ━━━━━─────── 5/11 1.2s/it 4.8s<7.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 54% ━━━━━━╸───── 6/11 1.2s/it 5.9s<5.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 63% ━━━━━━━╸──── 7/11 1.2s/it 7.3s<5.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 72% ━━━━━━━━╸─── 8/11 1.2s/it 8.4s<3.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 81% ━━━━━━━━━╸── 9/11 1.1s/it 9.4s<2.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 90% ━━━━━━━━━━╸─ 10/11 1.1s/it 10.5s<1.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 11/11 1.0s/it 11.1s
+                   all        171        727       0.79      0.774      0.811      0.545
+Speed: 0.4ms preprocess, 51.5ms inference, 0.0ms loss, 0.6ms postprocess per image
+{
+ "with_mask": {
+  "AP50": 0.9275,
+  "AP50_95": 0.6496
+ },
+ "without_mask": {
+  "AP50": 0.8855,
+  "AP50_95": 0.5723
+ },
+ "mask_weared_incorrect": {
+  "AP50": 0.6188,
+  "AP50_95": 0.4132
+ },
+ "mAP50": 0.8106,
+ "mAP50_95": 0.545
+}
+{
+ "with_mask": {
+  "threshold": 0.4341,
+  "threshold_source": "val",
+  "TP": 495,
+  "FP": 55,
+  "FN": 63,
+  "n_gt": 558,
+  "precision": 0.9,
+  "recall": 0.8871
+ },
+ "without_mask": {
+  "threshold": 0.3327,
+  "threshold_source": "val",
+  "TP": 118,
+  "FP": 13,
+  "FN": 26,
+  "n_gt": 144,
+  "precision": 0.9008,
+  "recall": 0.8194
+ },
+ "mask_weared_incorrect": {
+  "threshold": 0.4695,
+  "threshold_source": "val",
+  "TP": 11,
+  "FP": 1,
+  "FN": 14,
+  "n_gt": 25,
+  "precision": 0.9167,
+  "recall": 0.44
+ }
+}
